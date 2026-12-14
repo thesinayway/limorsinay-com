@@ -740,3 +740,81 @@ body[dir="rtl"] {
   -webkit-background-clip: text;
   background-clip: text;
 }
+
+/* Client strip, proof, speaking (2026-12) */
+.client-strip {
+  padding: 36px 0 0;
+}
+.client-strip .eyebrow {
+  text-align: center;
+  color: var(--color-muted);
+}
+.client-names {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px 44px;
+  margin-top: 6px;
+}
+.client-names span {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1.35rem;
+  letter-spacing: -0.03em;
+  color: var(--color-heading);
+  opacity: 0.72;
+}
+.proof-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  margin-top: 28px;
+}
+.proof-card {
+  border-top: 2px solid var(--color-accent);
+  padding-top: 16px;
+}
+.proof-card .num {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 1.5rem;
+  display: block;
+  margin-bottom: 0.3em;
+}
+.proof-card p {
+  color: var(--color-muted);
+  font-size: 0.92rem;
+  margin: 0;
+}
+.story {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+@media (max-width: 760px) {
+  .story { grid-template-columns: 1fr; gap: 24px; }
+}
+.speaking-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+.speaking-list li {
+  background: rgba(255, 255, 255, 0.58);
+  border: 1px solid var(--color-card-border);
+  border-radius: 16px;
+  padding: 18px 20px;
+}
+.speaking-list strong {
+  display: block;
+  color: var(--color-heading);
+  margin-bottom: 2px;
+}
+.speaking-list span {
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
