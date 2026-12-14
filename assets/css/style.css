@@ -584,3 +584,159 @@ p {
     padding: 56px 0 48px;
   }
 }
+
+/* ---- Added 2026-12: problem cards, callouts, Israel/Hebrew pages ---- */
+
+.pain-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.pain-card {
+  background: rgba(255, 255, 255, 0.58);
+  border: 1px solid var(--color-card-border);
+  border-radius: 20px;
+  padding: 26px;
+}
+
+.pain-card h3 {
+  font-size: 1.08rem;
+  margin-bottom: 0.4em;
+}
+
+.pain-card p {
+  color: var(--color-muted);
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+.hero .specialty {
+  margin-top: 22px;
+  font-size: 0.98rem;
+  color: var(--color-muted);
+}
+
+.hero .specialty a {
+  font-weight: 600;
+}
+
+.callout {
+  border: 1px solid var(--color-card-border);
+  border-left: 4px solid var(--color-accent);
+  background: rgba(255, 255, 255, 0.58);
+  border-radius: 16px;
+  padding: 26px 30px;
+  max-width: 760px;
+}
+
+.callout p:last-child {
+  margin-bottom: 0;
+}
+
+.tier .tier-cta {
+  font-weight: 600;
+}
+
+.mistakes {
+  counter-reset: mistake;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-width: 760px;
+}
+
+.mistakes li {
+  counter-increment: mistake;
+  position: relative;
+  padding: 26px 0 26px 64px;
+  border-top: 1px solid var(--color-border);
+}
+
+.mistakes li:last-child {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.mistakes li::before {
+  content: counter(mistake, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 26px;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+.mistakes h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.4em;
+}
+
+.mistakes p {
+  margin: 0 0 0.5em;
+}
+
+.mistakes .fix {
+  color: var(--color-muted);
+}
+
+.lang-switch {
+  font-size: 0.85rem;
+}
+
+/* Hebrew / RTL */
+
+
+[dir="rtl"] body,
+body[dir="rtl"] {
+  font-family: 'Heebo', var(--font-body);
+  letter-spacing: 0;
+}
+
+[dir="rtl"] h1,
+[dir="rtl"] h2,
+[dir="rtl"] h3 {
+  font-family: 'Heebo', var(--font-heading);
+  letter-spacing: -0.01em;
+}
+
+[dir="rtl"] .hero h1 {
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+}
+
+[dir="rtl"] .eyebrow {
+  letter-spacing: 0.04em;
+}
+
+[dir="rtl"] .tier ul {
+  padding-left: 0;
+  padding-right: 18px;
+}
+
+[dir="rtl"] .callout {
+  border-left: 1px solid var(--color-card-border);
+  border-right: 4px solid var(--color-accent);
+}
+
+[dir="rtl"] .mistakes li {
+  padding: 26px 64px 26px 0;
+}
+
+[dir="rtl"] .mistakes li::before {
+  left: auto;
+  right: 0;
+}
+
+/* Gradient text reads light to dark (dusty blue to teal), in reading direction */
+.gradient-text {
+  background: linear-gradient(100deg, var(--raw-dusty-blue), var(--raw-teal));
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+[dir="rtl"] .gradient-text {
+  background: linear-gradient(260deg, var(--raw-dusty-blue), var(--raw-teal));
+  -webkit-background-clip: text;
+  background-clip: text;
+}
